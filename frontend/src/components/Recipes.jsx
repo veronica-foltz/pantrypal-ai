@@ -1,3 +1,4 @@
+import FoodPhoto from "./FoodPhoto";
 import { useEffect, useState } from "react";
 import { API_URL } from "../config";
 
@@ -148,7 +149,7 @@ function Recipes() {
                     className="recipe-card"
                     key={recipe.name}
                 >
-                    <div className="recipe-icon ui-icon icon-recipes" aria-hidden="true" />
+                    <FoodPhoto name={recipe.name} recipe />
 
                     <div className="recipe-card-content">
                         <div className="recipe-card-header">
