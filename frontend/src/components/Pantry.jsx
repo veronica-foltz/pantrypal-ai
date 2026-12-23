@@ -1,3 +1,4 @@
+import FoodPhoto from "./FoodPhoto";
 import { useEffect, useState } from "react";
 import { API_URL } from "../config";
 
@@ -205,7 +206,7 @@ const filteredItems = items.filter((item) => {
       filteredItems.map((item) => (
 
         <div key={item.id} className="pantry-card">
-          <span className="ingredient-initial" aria-hidden="true">{item.name.slice(0, 1).toUpperCase()}</span>
+          <FoodPhoto name={item.name} />
           <h3>{item.name}</h3>
 
           <p>
