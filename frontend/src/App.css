@@ -171,3 +171,5 @@ h1,h2,h3,p { margin-top: 0; }
   .stat-label { padding:0; }
   .section-header { flex-wrap:wrap; }
 }
+
+.food-photo{position:relative;display:grid;place-items:center;background:#f5f7f2;border-radius:10px;overflow:hidden;color:#52634e;min-width:0}.food-photo img{display:block;width:100%;height:100%;object-fit:contain}.ingredient-photo{height:142px;margin-bottom:14px;padding:12px}.food-photo>span{font-size:34px;font-weight:600}.food-credit{position:absolute;right:5px;bottom:4px;font-size:9px;color:#40533e;background:#ffffffd9;padding:2px 4px;border-radius:3px}.compact-photo{width:48px;height:48px;flex:0 0 48px;padding:3px}.compact-photo>span{font-size:20px}.meal-photo{height:180px;width:100%;border-radius:8px 8px 0 0}.meal-photo img{object-fit:cover}.recipe-card:has(.meal-photo){display:flex;flex-direction:column;align-items:stretch;overflow:hidden}.recipe-card .recipe-card-content{min-width:0;width:100%;box-sizing:border-box}.pantry-card .ingredient-photo{width:100%;box-sizing:border-box}
