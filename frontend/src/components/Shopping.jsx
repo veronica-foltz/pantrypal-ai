@@ -82,8 +82,8 @@ function Shopping() {
     <section className="shopping-page">
       <div className="shopping-header">
         <div>
-          <p className="eyebrow">Plan what you need</p>
-          <h2>Shopping List</h2>
+          <h2>Items to buy</h2>
+          <p>{shoppingItems.length - checkedItems.length} remaining · {checkedItems.length} completed</p>
         </div>
       </div>
 
@@ -129,6 +129,7 @@ function Shopping() {
                             checkedItems.includes(index) ? "checked" : ""
                         }`}
                         key={index}
+                        aria-pressed={checkedItems.includes(index)}
                         onClick={() => toggleItem(index)}
                     >
                         <span className="shopping-checkbox">

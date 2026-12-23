@@ -87,13 +87,14 @@ function Recipes() {
     <section className="recipes-page">
       <div className="recipes-header">
         <div>
-          <p className="eyebrow">Cook with what you have</p>
-          <h2>Recipe Ideas</h2>
+          <h2>AI recipe assistant</h2>
+          <p>Generate a recipe from ingredients in your pantry.</p>
 
             <button className="ai-recipe-button"
                 onClick={generateAiRecipe}
+                disabled={aiLoading}
             >
-                ✨ Generate AI Recipe
+                Generate recipe
             </button>
 
             {showAiPanel && (
@@ -106,7 +107,7 @@ function Recipes() {
 
                     {aiLoading && (
                         <div className="ai-loading">
-                            ✨ Creating a recipe from your pantry...
+                            Creating a recipe from your pantry...
                         </div>
                     )}
 
@@ -142,12 +143,12 @@ function Recipes() {
         <p>No recipe suggestions yet.</p>
     ) : (
         <div className="recipe-grid">
-            {recipes.map((recipe, index) => (
+            {recipes.map((recipe) => (
                 <article
                     className="recipe-card"
                     key={recipe.name}
                 >
-                    <div className="recipe-icon">🍳</div>
+                    <div className="recipe-icon ui-icon icon-recipes" aria-hidden="true" />
 
                     <div className="recipe-card-content">
                         <div className="recipe-card-header">

@@ -17,27 +17,13 @@ export default function Pantry({ searchTerm, selectedCategory,onItemsChange,}) {
     expiration_date: "",
   });
 
-  <input
-  type="text"
-  className="search-input"
-  placeholder="Search pantry items..."
-  value={searchTerm}
-  onChange={(e) => setSearchTerm(e.target.value)}
-/>
-
-  {successMessage && (
-    <p className="success-message">
-      {successMessage}
-    </p>
-  )}
-
   useEffect(() => {
     async function fetchItems() {
       try {
         const token = localStorage.getItem("access_token");
 
         const response = await fetch(
-  `       ${API_URL}/pantry-items`,
+  `${API_URL}/pantry-items?limit=10000`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -187,18 +173,9 @@ const filteredItems = items.filter((item) => {
 
   <section className="pantry-section">
 
-    <div className="pantry-page-header">
-      <div>
-        <p className="eyebrow">Manage your ingredients</p>
-        <h2>My Pantry</h2>
-        <p className="pantry-subtitle">
-          Keep track of what you have and when it expires.
-        </p>
-      </div>
-    </div>
-
+    {/* Page title is provided by the workspace shell. */}
     <div className="pantry-header">
-        <h2>My Pantry</h2>
+        <div><h2>Ingredients</h2><p className="pantry-subtitle">{filteredItems.length} of {items.length} items</p></div>
 
         <button
             className="add-item-button"
@@ -220,12 +197,15 @@ const filteredItems = items.filter((item) => {
         </button>
     </div>
 
+    {successMessage && <p className="success-message" role="status">{successMessage}</p>}
+    <div className="pantry-grid">
     {filteredItems.length === 0 ? (
-      <p>Your pantry is empty.</p>
+      <p className="empty-state">{items.length ? "No ingredients match your filters." : "Your pantry is empty. Add an ingredient to get started."}</p>
     ) : (
       filteredItems.map((item) => (
 
         <div key={item.id} className="pantry-card">
+          <span className="ingredient-initial" aria-hidden="true">{item.name.slice(0, 1).toUpperCase()}</span>
           <h3>{item.name}</h3>
 
           <p>
@@ -255,19 +235,20 @@ const filteredItems = items.filter((item) => {
             setShowModal(true);
             }}
           >
-          ✏️ Edit
+          Edit
           </button>
 
           <button
             className="delete-button"
             onClick={() => setItemToDelete(item)}
           >
-            🗑️ Delete
+            Delete
           </button>
         </div>
       ))
     )}
 
+    </div>
     {showModal && (
         <div className="modal-overlay">
             <div className="modal">
