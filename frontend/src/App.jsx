@@ -1,3 +1,4 @@
+import FoodPhoto from "./components/FoodPhoto";
 import { useEffect, useState } from "react";
 import "./App.css";
 import Pantry from "./components/Pantry";
@@ -170,7 +171,7 @@ export default function App() {
                   <div className="section-header"><div><h3>Expiring soon</h3><p>Use these ingredients first.</p></div><button onClick={() => navigate("pantry")}>View pantry →</button></div>
                   <div className="expiring-items">
                     {!dashboard ? <p className="empty-state">{dashboardError ? "Expiration data unavailable." : "Loading ingredients…"}</p> : expiring.length === 0 ? <p className="empty-state">No ingredients expire within the next 7 days.</p> : expiring.map(item => (
-                      <div className="item-pill" key={item.id}><span className="ingredient-initial" aria-hidden="true">{item.name.slice(0, 1).toUpperCase()}</span><div><strong>{item.name}</strong><small>{item.category || "Ingredient"}</small></div><span className="expiry-date">{dateLabel(item.expiration_date)}</span></div>
+                      <div className="item-pill" key={item.id}><FoodPhoto name={item.name} compact /><div><strong>{item.name}</strong><small>{item.category || "Ingredient"}</small></div><span className="expiry-date">{dateLabel(item.expiration_date)}</span></div>
                     ))}
                   </div>
                 </section>
